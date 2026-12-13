@@ -1,0 +1,15 @@
+
+:root{--bg:#0e0d12;--fg:#ece6d8;--mut:#a39c8c;--gold:#c9a45c;--line:#2c2933}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.55 'EB Garamond',Georgia,serif}
+main{max-width:820px;margin:auto;padding:24px}a{color:var(--gold)}
+header{text-align:center;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500}h1{font-size:clamp(30px,7vw,54px);margin:8px 0;color:var(--gold);font-weight:700}
+h2{text-align:center;margin:56px 0 8px;color:var(--gold);font-size:22px}h3{margin:0;font-size:23px}
+.btn{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--gold);border-radius:4px;text-decoration:none}
+ol{columns:2 280px;padding-left:28px}li{break-inside:avoid;margin:4px 0}li a{color:var(--fg);text-decoration:none}li a:hover{color:var(--gold)}
+article{padding:32px 0;border-bottom:1px solid var(--line)}
+.n,.sub,.up,.band{color:var(--mut);margin:4px 0;font-size:16px}.sub{font-style:italic;margin-bottom:18px}.up{text-align:right}
+.s{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}.en{color:var(--mut);font-style:italic}.tag{margin:18px 0 2px;color:var(--gold);font-size:14px;letter-spacing:.06em;text-transform:uppercase}.s p{margin:0 0 6px}[lang=la]{font-feature-settings:"locl" 0}
+@media(max-width:600px){.s{grid-template-columns:1fr}.s p{margin:8px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.v{margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;padding:32px 0}.card{text-decoration:none;text-align:center;color:var(--fg)}.card img{width:100%;height:auto;border-radius:6px}.card strong,.card span{display:block}.card span{color:var(--mut);font-size:16px}.home{display:block;padding:8px 0;font-size:16px}.top{display:flex;gap:18px;justify-content:center;padding:8px 0;font-size:16px}.pn{display:flex;justify-content:space-between;gap:16px;padding:24px 0;font-size:17px}footer{text-align:center;padding:32px 0;color:var(--mut);font-size:16px}footer a{margin:0 8px;display:inline-block}.hero{text-align:center;padding:32px 0;border-bottom:1px solid var(--line)}.hero img{width:min(100%,380px);height:auto;border-radius:6px}
