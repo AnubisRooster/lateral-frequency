@@ -1,0 +1,43 @@
+name: Sync playbook files
+
+# When README.md or machine/playbook.json changes on main without the other,
+# regenerate the other so the human and machine versions stay in step.
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - machine/playbook.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-playbook
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Commits made by this workflow use GITHUB_TOKEN and do not retrigger it;
+    # this guard also skips any commit that says so explicitly.
+    if: ${{ !contains(github.event.head_commit.message, '[skip sync]') && github.actor != 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate the counterpart file
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/sync_playbook.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md machine/playbook.json
+          git commit -m "Sync playbook files [skip sync]"
+          git push
