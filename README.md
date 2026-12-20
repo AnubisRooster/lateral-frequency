@@ -324,7 +324,13 @@ Monthly: refresh the home page lead copy, retire dead links, review the sitemap 
 
 ---
 
-## 15. Quick reference
+## 15. Tools
+
+Build, translation, audio and video scripts are in [`tools/`](tools/README.md). The unreleased lyric source (`songs.py`) is kept out of this public repo.
+
+---
+
+## 16. Quick reference
 
 **New song page:** copy a sibling page, change title/description/canonical/og/JSON-LD, add Background, add lyrics (with translation if foreign), fix prev/next, add to album list and sitemap.
 
