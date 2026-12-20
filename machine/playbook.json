@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "name": "lateral-frequency-site-playbook",
+  "description": "Machine-readable operating manual for lateralfrequency.com: structure, design tokens, content rules, procedures, SEO, YouTube and promotion. Human version: ../README.md",
+  "site": {
+    "url": "https://lateralfrequency.com",
+    "hosting": "GitHub Pages",
+    "repo": "AnubisRooster/lateral-frequency",
+    "branch": "main",
+    "domain_registrar": "Porkbun",
+    "protected_files": ["CNAME"],
+    "stack": "static HTML + single style.css; no build step on server",
+    "analytics": {"tool": "GoatCounter", "dashboard": "https://anubisrooster.goatcounter.com/", "script": "<script data-goatcounter=\"https://anubisrooster.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script>"},
+    "page_count_approx": 430,
+    "cache_max_age_seconds": 600,
+    "deploy_delay_seconds": [45, 90]
+  },
+  "entities": {
+    "band": "Lateral Frequency",
+    "other_group": "It's AIght (kept in the Songs > More songs section only)",
+    "genres": ["Progressive metal", "Symphonic metal", "Trip hop"],
+    "links": {
+      "spotify": "https://open.spotify.com/artist/3L8AAhcbyk3xNSW5IElnuA",
+      "apple_music": "https://music.apple.com/us/artist/lateral-frequency/1867208838",
+      "tidal": "https://tidal.com/artist/72740771",
+      "youtube": "https://www.youtube.com/@latfreq"
+    },
+    "distribution": "DistroKid",
+    "ai_music_tool": "Suno (profile @latfreq)"
+  },
+  "repo_layout": {
+    "root_files": {
+      "CNAME": "custom domain; never edit or delete",
+      "README.md": "human playbook",
+      "index.html": "home: hero, album card grid, JSON-LD MusicGroup",
+      "about.html": "band bio",
+      "style.css": "only stylesheet, referenced as style.css?v=N",
+      "favicon.ico": "icon",
+      "robots.txt": "User-agent: *, Allow: /, Sitemap line",
+      "sitemap.xml": "one <url><loc> per page; regenerate when pages change"
+    },
+    "directories": {"img": "covers, cards, icons", "tools": "build/video scripts (see tools/README.md)", "machine": "this folder"},
+    "page_types": {
+      "album": "<album-slug>.html",
+      "song": "<album-slug>-NN-<title-slug>.html",
+      "single": "shield.html, foundation.html",
+      "latin_index": "latin.html",
+      "poems": "poems.html, poem-NN-<slug>.html",
+      "more_songs": "more.html, more-*.html, aight-*.html"
+    },
+    "images": {
+      "cover": "img/<slug>.jpg (square, ~1000px, JPEG q~90; used as og:image)",
+      "card": "img/<slug>-card.jpg (home page grid)",
+      "icons": ["img/icon-96.png", "img/icon-180.png", "favicon.ico"]
+    },
+    "slug_rule": "lowercase title; each run of non-alphanumeric characters becomes '-'; apostrophes become '-' split (andromache-s-lament); track number zero-padded to 2 digits"
+  },
+  "albums": [
+    {"slug": "lux-in-tenebris", "title": "Lux in Tenebris", "note": "Latin sacred series on the Gospels; staged release"},
+    {"slug": "art-of-becoming", "title": "The Art of Becoming", "file_prefix": "becoming", "note": "based on Gibran's The Prophet"},
+    {"slug": "nolo", "title": "Nolo Evanescere"},
+    {"slug": "iliad", "title": "Iliad", "note": "Ancient Greek, 27 tracks"},
+    {"slug": "messias", "title": "Messias Ex Machina"},
+    {"slug": "synthetic", "title": "Synthetic Revelation"},
+    {"slug": "nothing", "title": "Nothing"},
+    {"slug": "electric", "title": "Electric Dreams"},
+    {"slug": "cost", "title": "Cost of Living", "note": "includes Scottish Gaelic"},
+    {"slug": "transformations", "title": "Transformations"},
+    {"slug": "broken", "title": "Lateral Brokenness"},
+    {"slug": "festina", "title": "Festina Lente"},
+    {"slug": "missa", "title": "Missa Solemnis"},
+    {"slug": "requiem", "title": "Requiem"},
+    {"slug": "echoes", "title": "Echoes: Arcane Symphony"}
+  ],
+  "singles": ["shield", "foundation"],
+  "design": {
+    "colors": {"bg": "#0e0d12", "fg": "#ece6d8", "muted": "#a39c8c", "gold": "#c9a45c", "line": "#2c2933"},
+    "fonts": {"headings": "Cinzel 500/700", "body": "EB Garamond 19px/1.55", "source": "Google Fonts link in every head"},
+    "layout": {"max_width_px": 820, "translation_grid_breakpoint_px": 600},
+    "logo": "silver-and-ivory radial mark; same file for favicon, nav (40px round), YouTube avatar",
+    "components": {
+      "nav": ".bar .menus details[name=menu] .panel; aria-current=page on current link; class=on on open group",
+      "cards": ".grid .card",
+      "song_markup": "article, .n, .sub, .tag, .bg, .v",
+      "translation": ".s > p[lang] + p.en",
+      "buttons": ".btn",
+      "prev_next": ".pn",
+      "video": ".video iframe",
+      "footer": "Spotify, Apple Music, TIDAL, YouTube, About"
+    },
+    "prohibitions": ["decorative images", "emojis", "new fonts", "hype words", "#AI in headlines or YouTube tags"],
+    "a11y": ["one h1 per page", "keyboard-operable menus closing on Escape", "prefers-reduced-motion respected", "alt text on images"]
+  },
+  "page_templates": {
+    "head_required": [
+      "title: '<Song> lyrics — Lateral Frequency' (song) | '<Album> — lyrics and listening links | Lateral Frequency' (album)",
+      "meta description 150-160 chars, unique, mentions album, translation, lyrics",
+      "link rel=canonical absolute URL",
+      "og:title, og:description, og:url, og:image (album cover, absolute), og:type=website, twitter:card=summary_large_image",
+      "Google Fonts link, style.css?v=2, icon links, GoatCounter script",
+      "JSON-LD: MusicRecording(inAlbum MusicAlbum, byArtist @id https://lateralfrequency.com/#band) | MusicAlbum(track list) | MusicGroup(sameAs) on home"
+    ],
+    "song_body_order": ["p.n 'Track N'", "h1 title", "p.sub subtitle/source", "p.tag 'Background' + p.bg (55-85 words)", "p.tag section + lyrics blocks in sung order", "listen buttons (+ optional video embed)", "div.pn prev/next", "footer"],
+    "song_markup_example": "<article><p class=\"n\">Track 3</p><h1 style=\"text-align:center\">Title</h1><p class=\"sub\">source</p><p class=\"tag\">Background</p><p class=\"bg\" style=\"color:#a39c8c;font-style:italic;font-size:18px;line-height:1.65;margin:0 0 26px\">...</p><p class=\"tag\">Verse 1</p><p class=\"v\">line<br>line</p></article>",
+    "translated_block": "<div class=\"s\"><p lang=\"la\">original<br>original</p><p class=\"en\">English<br>English</p></div>",
+    "lang_codes": {"la": "Latin", "grc": "Ancient Greek", "es": "Spanish", "gd": "Scottish Gaelic", "qya": "Quenya", "en": "English"},
+    "album_body": ["hero cover", "h1", "description paragraph", "short background", "listen buttons", "optional YouTube playlist embed", "ol of track links"],
+    "copy_from": {"album": "art-of-becoming.html or lux-in-tenebris.html", "song_english": "becoming-01-going-home.html", "song_translated": "any nolo-NN-*, messias-NN-*, iliad-NN-*"}
+  },
+  "content_rules": [
+    {"id": "translation", "rule": "Every foreign-language song has a line-by-line English translation beside the original in the .s grid. No exceptions.", "severity": "must"},
+    {"id": "literal_translation", "rule": "Translate literally; if source is odd, invented or ungrammatical, add a one-line note rather than fixing the lyric.", "severity": "must"},
+    {"id": "background", "rule": "Every song and album has an accurate Background (55-85 words for songs). Verify facts by search. If no specific source, say so.", "severity": "must"},
+    {"id": "sensitive", "rule": "Handle sensitive subjects gently; stay with what the lyric says.", "severity": "should"},
+    {"id": "lyrics_exact", "rule": "Lyrics match the song as sung, repeats expanded in order. If not ready, show 'Lyrics not posted yet'.", "severity": "must"},
+    {"id": "separation", "rule": "Only Lateral Frequency material in main nav; It's AIght lives under Songs > More songs; satire and country belong to It's AIght.", "severity": "must"},
+    {"id": "release_date", "rule": "Do not publish a page before the release's public date; use staged publish.", "severity": "must"},
+    {"id": "consistent_links", "rule": "Footer and listen links identical across pages; change streaming URLs everywhere via search/replace.", "severity": "must"},
+    {"id": "no_ai_tags", "rule": "No #AI tags or AI headlines on YouTube or site copy (About page may be honest about it).", "severity": "must"}
+  ],
+  "procedures": {
+    "add_album": [
+      "Collect track order, titles, lyrics as sung, languages, durations, cover art (>=1024px square), release date, streaming links",
+      "Add img/<slug>.jpg and img/<slug>-card.jpg",
+      "Create <slug>.html and <slug>-NN-<track>.html from templates; generate head/nav/footer from a live page",
+      "Add .s translation grid with lang codes for non-English songs",
+      "Write album background and one background per song",
+      "Insert '<a href=\"<slug>.html\">Title</a>' right after '<div class=\"panel two\">' on every page that lacks it (newest first); script it",
+      "Add .card to index.html grid and album entry to JSON-LD",
+      "If Latin songs, add to latin.html",
+      "Add every new URL to sitemap.xml",
+      "Set unique meta descriptions",
+      "Preview locally at ~900px and ~400px widths",
+      "Publish and verify (procedures.publish)",
+      "Request indexing, upload videos, announce"
+    ],
+    "add_song": [
+      "Create song page from sibling",
+      "Change title, description, canonical, og, JSON-LD",
+      "Add Background and lyrics (with translation if foreign)",
+      "Fix prev/next links on neighbours",
+      "Add to album track list and JSON-LD; update track count in description",
+      "Add to sitemap"
+    ],
+    "publish": {
+      "commands": ["git pull -q", "git add -A", "git commit -m \"<specific message>\"", "git pull -q --rebase", "git push -q"],
+      "verify": ["sleep 45", "curl -s https://lateralfrequency.com/<page>.html | grep -c '<expected string>'", "check: 200 status, new text present, nav has new album, sitemap lists page"],
+      "never": ["delete CNAME", "force-push", "commit audio/video/lyric source files", "commit credentials"]
+    },
+    "preview": {
+      "screenshot": "google-chrome --headless --no-sandbox --disable-gpu --screenshot=/tmp/page.png --window-size=900,1000 file://$PWD/<page>.html",
+      "widths_px": [900, 400],
+      "greps": [
+        "grep -L 'rel=\"canonical\"' *.html",
+        "grep -c 'class=\"bg\"' <song>.html   # expect 1",
+        "grep -L 'class=\"en\"' <foreign pages>.html",
+        "grep -n '>?<\\|<br>?' *.html   # placeholders"
+      ],
+      "also": ["internal link check: every href resolves", "sitemap entries all exist"]
+    },
+    "staged_release": {
+      "times_et": {"full_video": "08:00", "short": "09:00"},
+      "lux_schedule": {"magnificat": "2026-12-17", "in_principio": "2026-12-25", "vidimus_stellam": "2027-01-06", "aqua_viva": "2027-01-13", "beati": "2027-01-20", "lux_mundi": "2027-01-27", "pater_noster": "2027-02-03"},
+      "steps": [
+        "Generate pages into a draft folder (tools/lux_pages.py, LIVE=<keys with public videos>)",
+        "Publish step copies only released songs, adds menu entry, home card, sitemap entries (tools/publish_lux.py)",
+        "Commit and push (tools/go_live.sh <comma-separated live keys>); idempotent, rerun with longer list",
+        "Schedule go_live.sh as a scheduled task for release morning"
+      ],
+      "approval": "Later batches require explicit approval before any audio is downloaded or processed"
+    },
+    "translation_workflow": [
+      "Extract lyric lines from page",
+      "Build dictionary: normalized original line = English",
+      "Run script (tools/iliad_tr.py or tools/tr_misc.py pattern): replace <p class=\"v\"> with .s grid, set lang code",
+      "Script aborts and lists MISSING keys before writing any file",
+      "Add approximation note for invented or loose languages (Quenya, Gaelic)",
+      "Render one page to check, commit, push, curl-verify"
+    ]
+  },
+  "seo": {
+    "setup": ["custom domain with HTTPS enforced", "Search Console domain property verified by DNS TXT at Porkbun", "submit sitemap https://lateralfrequency.com/sitemap.xml", "Bing Webmaster Tools via import from Search Console (owner signs in)"],
+    "per_page": ["unique title and meta description", "canonical", "Open Graph and Twitter card", "JSON-LD", "one h1", "alt text"],
+    "title_strategy": "Song titles include 'lyrics'; foreign songs mention 'translation' in description; English title in parentheses when title is Latin",
+    "internal_linking": ["song -> album, prev, next", "album -> every track", "home -> every album", "latin.html -> every Latin song"],
+    "after_adding_pages": ["regenerate sitemap", "Search Console URL inspection, request indexing (album pages first, then singles, then a few songs; daily quota)"],
+    "backlinks": ["YouTube channel About and every description", "Spotify for Artists", "Suno profile", "Reddit profile", "any directory listing"],
+    "meta_description_style": "One sentence on what it is, one on what the visitor gets (150-160 chars)",
+    "measure": {"cadence": "weekly", "tools": ["GoatCounter", "Search Console"]}
+  },
+  "youtube": {
+    "channel": "https://www.youtube.com/@latfreq",
+    "principles": ["Lateral Frequency only; satire, country, It's AIght stay off", "visual identity matches website", "goal is audience growth, not revenue"],
+    "setup": {
+      "avatar": "silver-and-ivory logo",
+      "banner": "dark, same palette, band name and tagline",
+      "about": "two sentences: genres, languages, website link; links row to website, Spotify, Apple Music, TIDAL",
+      "defaults": {"made_for_kids": false, "category": "Music", "altered_content_disclosure": "Yes", "comments": "on"},
+      "no_ai_tags": true,
+      "channel_sections": ["Albums (playlists)", "Shorts", "Latest"]
+    },
+    "full_video": {
+      "format": {"resolution": "1920x1080", "fps": 30},
+      "design": "blurred dark cover-art backdrop, gold and ivory text, original language line with English beneath, title card with song and English title",
+      "pipeline": ["isolate vocal stem (tools/sep.py)", "vocal loudness envelope (tools/mkenv.py)", "forced alignment of lyric lines (tools/emit.py, tools/align_lux.py)", "render frames and encode once (tools/render_lux.py)", "check a few full-size stills before the full render"],
+      "audio": {"source": "lossless WAV, not MP3", "target_lufs_integrated": -14, "true_peak_limit_dbfs": -1, "sample_rate_hz": 48000, "script": "tools/master.py"},
+      "title_pattern": "<Song Title> (<English Title>) | Lateral Frequency | Lyric Video",
+      "description": ["line 1: one sentence on the song and album, with the website song-page link", "background text (same as website)", "listen links: Spotify, Apple Music, TIDAL, website", "lyrics with translation or link to song page", "credits and album playlist link"],
+      "tags": {"count": 15, "include": ["artist", "album", "song title", "genre terms", "language terms (Latin lyrics, Latin with English translation)", "subject terms", "lyric video", "lyrics with translation"], "exclude": ["#AI"]},
+      "thumbnail": {"size": "1280x720", "layout": "darkened cover art; song name large ivory; English title gold; small descriptor line e.g. 'LATIN SACRED · LYRICS + TRANSLATION'; same layout every song", "script": "tools/thumb.py"},
+      "per_upload": ["not made for kids", "altered-content disclosure Yes", "category Music", "add to album playlist", "end screen (next song + subscribe)", "schedule 08:00 ET (upload Private, then Scheduled)", "pinned comment with website lyrics link"],
+      "replace_live_video": ["upload corrected version first and set metadata", "make it public", "confirm with owner, then delete the old one", "update website embed"]
+    },
+    "short": {
+      "format": {"resolution": "720x1280", "fps": 30, "length_seconds": [15, 45]},
+      "edit": "cut on the strongest chorus; hook in the first second; blurred cover art; song and English title on top; sung line large with English beneath",
+      "title_pattern": "<Hook line or song name> | <Song Title> #Shorts (under 60 chars)",
+      "description": "one line + full-video link + website link + listen links",
+      "publish_time_et": "09:00",
+      "script": "tools/short_lux.py"
+    },
+    "organization": ["one playlist per album in track order", "language playlist (Latin)", "retitle older uploads for consistency"],
+    "weekly_routine": [
+      "publish one video and one Short on schedule",
+      "review 28-day analytics: impressions, CTR, average view duration, returning viewers, traffic sources",
+      "A/B thumbnail or title on high-impression low-CTR videos",
+      "reply to comments within a day; pin the best",
+      "add new video to playlist and previous video's end screen",
+      "cross-post the Short"
+    ]
+  },
+  "promotion": {
+    "positioning": "Lead with the story behind the song, then the music. Strong niches: cinematic Latin/choral, concept albums on famous texts (Bible, Homer, Philip K. Dick, Gibran, Marcus Aurelius), chorus-focused Shorts.",
+    "release_day": ["site page live", "full video 08:00 ET", "Short 09:00 ET", "post to channels with song-page link", "request indexing in Search Console"],
+    "channels": {
+      "reddit": {"account": "AnubisRooster", "approach": "follow each subreddit's self-promotion rules; match subject to community (Latin, classics, PKD); post with context, not a bare link"},
+      "suno": "bio lists website and streaming links; song descriptions link to lyric page",
+      "spotify_for_artists": "keep bio, photos, Artist's Pick current; website in About links; artist playlist in album order",
+      "distrokid": "release to all stores; align dates with website schedule; no paid extras without owner decision; contact support if processing exceeds a week",
+      "social": "X, Instagram, TikTok when accounts exist; native Shorts, hook first; drive traffic to site and YouTube",
+      "wikipedia": "do not create a page without independent coverage",
+      "press_playlists": "submit strongest single to niche playlists and blogs using per-song background as press kit"
+    },
+    "cadence": "one release beat per week beats a big dump",
+    "metric_notes": "family playlists inflate stream counts; judge growth by listeners, followers, saves"
+  },
+  "analytics_loop": {
+    "weekly": ["GoatCounter: top pages, referrers, countries", "Search Console: indexing, queries, pages with impressions but no clicks", "YouTube Studio", "Spotify for Artists listeners vs streams"],
+    "monthly": ["refresh home page lead copy", "retire dead links", "check sitemap for orphans", "update About", "re-read the playbook"]
+  },
+  "access_and_safety": {
+    "owner_signs_in_to": ["GitHub", "Porkbun", "Google/Search Console", "YouTube Studio", "Spotify for Artists", "DistroKid", "Suno", "Reddit", "GoatCounter"],
+    "assistant_must_not": ["enter, store or repeat passwords", "create accounts", "send messages or post on the owner's behalf without approval", "spend money or buy DistroKid extras without approval", "delete content without confirmation", "run broad destructive commands or touch files outside the project directory", "commit credentials or unreleased lyric source to the public repo"],
+    "deletion_policy": "least destructive option first (private/unlisted before delete); confirm every deletion"
+  },
+  "tools": {
+    "path": "tools/",
+    "readme": "tools/README.md",
+    "note": "Scripts use absolute workspace paths; edit before running elsewhere. songs.py (unreleased lyric source) is intentionally not in the public repo.",
+    "map": {
+      "website": ["lux_pages.py", "publish_lux.py", "go_live.sh", "bg3.py", "iliad_bg.py", "iliad_tr.py", "tr_misc.py", "seo_meta.py", "fix_becoming.py"],
+      "audio_video": ["master.py", "sep.py", "runsep.sh", "runseq.sh", "mkenv.py", "emit.py", "align_lux.py", "render_lux.py", "short_lux.py", "thumb.py", "art.py", "art2.py", "remux.py", "encup.sh"]
+    }
+  }
+}
