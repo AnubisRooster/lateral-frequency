@@ -15,4 +15,15 @@ Not included on purpose: audio, video and image masters, and `songs.py` (the lyr
 ## Video and audio
 - `master.py`: loudness-match WAVs to about -14 LUFS with a true-peak limiter.
 - `sep.py`, `runsep.sh`, `runseq.sh`: vocal separation. `mkenv.py`: vocal loudness envelope. `emit.py`, `align_lux.py`: align lyric lines to the vocal.
-- `render_lux.py`: 1920x1080 lyric video. `short_lux.py`: 720x1280 Short. `thumb.py`: 1280x720 thumbnail. `art.py`, `art2.py`: cover art. `remux.py`: swap in new audio. `encup.sh`: small 720p encode for upload.
+- `render_lux.py`: 1920x1080 lyric video. `short_lux2.py`: 720x1280 Short in the house style (below). `short_lux.py`: the older plain Short layout, retired. `thumb.py`: 1280x720 thumbnail. `art.py`, `art2.py`: cover art. `remux.py`: swap in new audio. `encup.sh`: small 720p encode for upload.
+
+## Shorts house style (from Dec 22 2026)
+`short_lux2.py` makes every new Short: a 2.2 second splash title card (series, song title, English title, "sung in Latin" between gold rules), a tinted background with faint arches, slowly rotating light rays and drifting sparkles, the cover art in a gold double frame, a two-line hook that fades in after the splash, timed lyric lines with English, and an end card in the last 4 seconds.
+
+    python3 short_lux2.py KEY AUDIO A B TOP1 TOP2 TAG OUT SONGTITLE SONGENG THEME [stills]
+
+- `KEY` song key (reads `timing_KEY.json`); `AUDIO` full mp3/wav; `A`,`B` start and end seconds of the clip; `TOP1`,`TOP2` hook lines; `TAG` end-card text; `OUT` output mp4; `SONGTITLE`, `SONGENG` titles for the splash.
+- `THEME` picks a palette from `PAL` (rose, indigo, teal, amber, sun, violet); add a new tuple for each new song.
+- Add `stills` to write `stills2_KEY.jpg` for a look before the full render. Always check the stills first, then render, then normalise: `ffmpeg -i in.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 128k out.mp4`.
+- Upload limit used here is about 3.8 MB per file; re-encode at a lower bitrate if a render is larger.
+- When a day already has a 9:00 AM Short, schedule extras at 5:00 PM ET.

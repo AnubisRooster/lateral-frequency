@@ -213,11 +213,13 @@
     },
     "short": {
       "format": {"resolution": "720x1280", "fps": 30, "length_seconds": [15, 45]},
-      "edit": "cut on the strongest chorus; hook in the first second; blurred cover art; song and English title on top; sung line large with English beneath",
+      "edit": "house style from 2026-12-22 (tools/short_lux2.py): 2.2s splash title card, tinted background with rotating rays and sparkles, cover art in gold double frame, two-line hook after splash, sung line large with English beneath, end card in last 4s; one colour theme per song; check stills, render, loudnorm to -14 LUFS",
+      "extras_on_busy_day": "schedule at 17:00 ET when the day already has a 09:00 Short",
+      "related_video": "after the full video is public, set Related video in Studio (picker lists public videos only)",
       "title_pattern": "<Hook line or song name> | <Song Title> #Shorts (under 60 chars)",
       "description": "one line + full-video link + website link + listen links",
       "publish_time_et": "09:00",
-      "script": "tools/short_lux.py"
+      "script": "tools/short_lux2.py"
     },
     "organization": ["one playlist per album in track order", "language playlist (Latin)", "retitle older uploads for consistency"],
     "weekly_routine": [
@@ -259,7 +261,7 @@
     "note": "Scripts use absolute workspace paths; edit before running elsewhere. songs.py (unreleased lyric source) is intentionally not in the public repo.",
     "map": {
       "website": ["lux_pages.py", "publish_lux.py", "go_live.sh", "bg3.py", "iliad_bg.py", "iliad_tr.py", "tr_misc.py", "seo_meta.py", "fix_becoming.py"],
-      "audio_video": ["master.py", "sep.py", "runsep.sh", "runseq.sh", "mkenv.py", "emit.py", "align_lux.py", "render_lux.py", "short_lux.py", "thumb.py", "art.py", "art2.py", "remux.py", "encup.sh"]
+      "audio_video": ["master.py", "sep.py", "runsep.sh", "runseq.sh", "mkenv.py", "emit.py", "align_lux.py", "render_lux.py", "short_lux2.py", "short_lux.py", "thumb.py", "art.py", "art2.py", "remux.py", "encup.sh"]
     }
   }
 }

@@ -266,7 +266,9 @@ Meta description style: one sentence on what it is, one on what the visitor gets
 
 ### Shorts
 - **Format:** 720x1280, 30 fps, 15–45 seconds. Shorts built around the **chorus** pick up the most attention, so cut on the strongest chorus and open on the hook within the first second.
-- **Layout:** blurred cover art, song name and English title at the top (gold and ivory), the sung line in large type with the English underneath, subtle timed highlight.
+- **Layout (house style from Dec 22 2026, `tools/short_lux2.py`):** a 2.2 second splash title card (series, song title, English title, "sung in Latin"), a tinted background with rotating light rays and drifting sparkles, the cover art in a gold double frame, a two-line hook after the splash, the sung line in large type with the English underneath, and an end card in the last 4 seconds. Each new song gets its own colour theme. Look at stills first, then render, then loudness-normalise to -14 LUFS.
+- **Extras on a busy day:** if a day already has a 9:00 AM Short, schedule the extra at 5:00 PM ET.
+- **Link to the full video:** besides the description link, set the Short's Related video in Studio once the full video is public (the picker only lists public videos).
 - **Title:** `<Hook line or song name> | <Song Title> #Shorts`; keep titles under 60 characters. Description: one line, the full-video link, the website link, listen links.
 - **Publish at 9:00 AM ET**, an hour after the full video, and link the Short to the full video in the description.
 - Keep the same audio level as the full video.
